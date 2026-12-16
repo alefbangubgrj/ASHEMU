@@ -1,4 +1,3 @@
-
 name: Gerar APK AshenMU
 
 on:
@@ -18,16 +17,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Instalar Gradle
+      - name: Configurar Android
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+
+      - name: Extrair projeto
+        run: unzip -o AshenMU-Android-GitHub.zip
+
+      - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-
-      - name: Configurar Android
-        uses: android-actions/setup-android@v3
-
-      - name: Extrair projeto
-        run: unzip AshenMU-Android-GitHub.zip
 
       - name: Compilar APK
         run: gradle -p AshenMU-Android assembleDebug
